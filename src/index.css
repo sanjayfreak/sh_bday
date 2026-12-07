@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: #fff8fc;
+    background: #170826;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Soft glowing pink text */
+.text-glow-pink {
+  text-shadow:
+    0 0 18px rgba(255, 132, 198, 0.55),
+    0 0 42px rgba(214, 72, 168, 0.4),
+    0 2px 10px rgba(18, 4, 30, 0.55);
+}
+
+/* Shimmering golden gradient text */
+.text-glow-gold {
+  background: linear-gradient(
+    135deg,
+    #fff4c2 0%,
+    #ffd76a 25%,
+    #fff8dc 50%,
+    #f6b74c 75%,
+    #ffeaa7 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 206, 92, 0.55))
+    drop-shadow(0 0 42px rgba(255, 132, 188, 0.35));
+  animation: goldShimmer 4.5s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes softAuraPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 14px rgba(255, 170, 224, 0.55))
+      drop-shadow(0 0 32px rgba(236, 72, 153, 0.35));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(255, 205, 238, 0.88))
+      drop-shadow(0 0 54px rgba(244, 114, 182, 0.62));
+    transform: scale(1.02);
+  }
+}
+
+.glow-pulse-text {
+  animation: softAuraPulse 3.2s ease-in-out infinite;
+}
+
+/* Realistic candle flame flicker */
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1) scaleY(1) skewX(0deg);
+    opacity: 0.96;
+  }
+  20% {
+    transform: translateX(-50%) scaleX(0.92) scaleY(1.08) skewX(3deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-50%) scaleX(1.06) scaleY(0.94) skewX(-2.5deg);
+    opacity: 0.92;
+  }
+  70% {
+    transform: translateX(-50%) scaleX(0.95) scaleY(1.09) skewX(2deg);
+    opacity: 1;
+  }
+  85% {
+    transform: translateX(-50%) scaleX(1.03) scaleY(0.97) skewX(-1.5deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes flameHalo {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.95;
+  }
+}
+
+.candle-flame {
+  animation: flameFlicker 1.3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.candle-halo {
+  animation: flameHalo 1.75s ease-in-out infinite;
+}
+
+/* Glassmorphic pill surface */
+.glass-pill {
+  background: rgba(34, 12, 54, 0.48);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 200, 232, 0.25);
+  box-shadow:
+    0 8px 28px rgba(12, 3, 24, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-pill:hover {
+  background: rgba(54, 20, 82, 0.66);
+  border-color: rgba(255, 210, 238, 0.45);
+}
+
+/* Cream paper grain texture */
+.cream-paper {
+  background-color: #fffaf2;
+  background-image:
+    radial-gradient(rgba(190, 145, 130, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(180, 130, 145, 0.04) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.99) 0%, rgba(252, 242, 232, 0.97) 100%);
+  background-size: 24px 24px, 16px 16px, 100% 100%;
+  background-position: 0 0, 8px 8px, 0 0;
+}
+
+/* Custom subtle scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(236, 128, 186, 0.45);
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 128, 186, 0.72);
+}
+
+/* Range input styling */
+input[type="range"].volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 220, 240, 0.28);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffd1ea;
+  box-shadow: 0 0 8px rgba(255, 150, 210, 0.85);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
